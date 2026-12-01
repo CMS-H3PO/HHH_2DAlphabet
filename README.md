@@ -4,24 +4,21 @@ The following steps need to be done only once for the initial installation
 ```
 source /cvmfs/cms.cern.ch/cmsset_default.sh
 export SCRAM_ARCH=el9_amd64_gcc12
-cmsrel CMSSW_14_1_0_pre4
-cd CMSSW_14_1_0_pre4/src
+cmsrel CMSSW_14_1_0
+cd CMSSW_14_1_0/src
 cmsenv
-git clone -b v10.0.1 --depth 1 https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
-git clone -b CMSWW_14_1_0_pre4 --depth 1 https://github.com/JHU-Tools/CombineHarvester.git
-scram b clean
+git clone -b v10.0.1-jhu-2d.1 --depth 1 https://gitlab.cern.ch/jhu-tools/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
+git clone -b v4.0.0-jhu-2d.1 --depth 1 https://gitlab.cern.ch/jhu-tools/combineharvester.git CombineHarvester
 scram b -j 8
 cd -
-
+git clone -b v2.1  --depth 1 https://gitlab.cern.ch/jhu-tools/2DAlphabet.git
 python3 -m venv twoD-env
 source twoD-env/bin/activate
-git clone https://github.com/JHU-Tools/2DAlphabet.git
 cd 2DAlphabet
-git checkout 74daef1
 python setup.py develop
 cd -
 
-git clone git clone git@github.com:CMS-H3PO/HHH_2DAlphabet.git
+git clone git@github.com:CMS-H3PO/HHH_2DAlphabet.git
 cd HHH_2DAlphabet
 
 mkdir -p logs
@@ -31,7 +28,7 @@ You now have all the required software installed and the enviroment set up.
 To set up environment in a new shell, run the following
 ```
 source /cvmfs/cms.cern.ch/cmsset_default.sh
-cd CMSSW_14_1_0_pre4
+cd CMSSW_14_1_0
 cmsenv
 cd -
 source twoD-env/bin/activate
