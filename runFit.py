@@ -178,7 +178,7 @@ if __name__ == '__main__':
 
                     extra = fit_config["extra"] + " --rMin=-1 --rMax={0}".format(fit_config["rMax"])
                     if options.syst and "--freezeParameters allConstrainedNuisances" in extra:
-                        extra.replace("--freezeParameters allConstrainedNuisances", "")
+                        extra = extra.replace("--freezeParameters allConstrainedNuisances", "")
 
                     test_limit(sig_working_area,*_polyOrder,f'{sig_working_area}/runConfig.json',blind=True,defMinStrat=fit_config["defMinStrat"],extra=extra)
 
@@ -201,7 +201,7 @@ if __name__ == '__main__':
                 if options.runLimits:
                     extra = fit_config["extra"] + " --rMin=-1 --rMax={0}".format(fit_config["rMax"])
                     if options.syst and "--freezeParameters allConstrainedNuisances" in extra:
-                        extra.replace("--freezeParameters allConstrainedNuisances", "")
+                        extra = extra.replace("--freezeParameters allConstrainedNuisances", "")
                     test_limit(working_area,*_polyOrder,f'{working_area}/runConfig.json',blind=True,defMinStrat=fit_config["defMinStrat"],extra=extra)
                 if options.runImpacts:
                     test_Impacts(working_area,*_polyOrder,rMin=fit_config["rMin"],rMax=fit_config["rMax"],defMinStrat=fit_config["defMinStrat"],extra=fit_config["extra"])
