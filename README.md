@@ -56,17 +56,17 @@ python -u tools/rescaleTTbarSyst.py -i symlink2histograms_${YEAR}/TTbar_Histogra
 ## Validation region fits
 For running fits and making plots for the boosted validation region, run
 ```
-python -u runFit.py -y ${YEAR} -c boosted -r VR -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_boosted_VR_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c boosted -r VR -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_boosted_VR_`date "+%Y%m%d_%H%M%S"`.log
 ```
 To do the same for the semiboosted validation region, run
 ```
-python -u runFit.py -y ${YEAR} -c semiboosted -r VR -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_semiboosted_VR_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c semiboosted -r VR -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_semiboosted_VR_`date "+%Y%m%d_%H%M%S"`.log
 ```
 To perform the same for the combination of boosted and semiboosted channels, run
 ```
-python -u runFit.py -y ${YEAR} -c combined -r VR -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_combined_VR_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c combined -r VR -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_combined_VR_`date "+%Y%m%d_%H%M%S"`.log
 ```
-Some of the fit options and parameters might require some fine tuning. These are all defined in `configs/fit_configs.py`. Note that piping output to the `tee` command will both print it to the terminal and save it in a log file. The log file name will contain a timestamp.
+The 2DAlphabet statistical models are defined in `configs/*.json`. Some of the fit options and parameters might require some fine tuning for different years, channels, regions and polynomial orders. These are all defined in `configs/fit_configs.py`. Note that piping output to the `tee` command will both print it to the terminal and save it in a log file. The log file name will contain a timestamp.
 
 Now set the best polynomial orders for `Run2`
 ```
@@ -98,9 +98,9 @@ mv -v JetHT_Histograms_*_pass_toy.root symlink2histograms_${YEAR}
 ## Validation region toy data fits
 The toy data in the validation regions is used as a sort of sanity check that the toy data fits also converge
 ```
-python -u runFit.py -y ${YEAR} -c boosted -r VR_pass_toy -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_boosted_VR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
-python -u runFit.py -y ${YEAR} -c semiboosted -r VR_pass_toy -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_semiboosted_VR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
-python -u runFit.py -y ${YEAR} -c combined -r VR_pass_toy -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_combined_VR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c boosted -r VR_pass_toy -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_boosted_VR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c semiboosted -r VR_pass_toy -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_semiboosted_VR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c combined -r VR_pass_toy -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_combined_VR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
 ```
 The Rpf parameter values can be printed with the following commands
 ```
@@ -117,13 +117,13 @@ Note that the best polynomial order for the toy data fits might in general be di
 </details>
 
 ## Signal region toy data fits
-To perform the same checks for the signal region fits and calculate expected limits for the benchmark XToYHTo6B_MX-2500_MY-800 case for the boosted channel, run
+To perform the same checks for the signal region toy data for the benchmark signal mass point XToYHTo6B_MX-2500_MY-800 for the boosted channel, run
 ```
-python -u runFit.py -y ${YEAR} -c boosted -r SR_pass_toy --runLimits -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_boosted_SR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c boosted -r SR_pass_toy -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_boosted_SR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
 ```
 To do the same for the semiboosted channel, run
 ```
-python -u runFit.py -y ${YEAR} -c semiboosted -r SR_pass_toy --runLimits -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_semiboosted_SR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c semiboosted -r SR_pass_toy -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_semiboosted_SR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
 ```
 The Rpf parameter values can be printed with the following commands
 ```
@@ -138,21 +138,21 @@ python -u tools/plotRpf.py -y ${YEAR} -r SR_pass_toy
 ```
 To perform the same calculations for the combination of boosted and semiboosted channels, run
 ```
-python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy --runLimits -s XToYHTo6B_MX-2500_MY-800 -e "--freezeParameters allConstrainedNuisances" |& tee logs/${YEAR}_combined_SR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
+python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_combined_SR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
 ```
-To calculate expected limits for multiple signal samples for the boosted channel, run
+To calculate expected limits for multiple signal mass points for the boosted channel, run
 ```
-python -u runFit.py -y ${YEAR} -c boosted -r SR_pass_toy_multiSignal --condor
+python -u runFit.py -y ${YEAR} -c boosted -r SR_pass_toy --multi --condor
 ```
 To do the same for the semiboosted channel, run
 ```
-python -u runFit.py -y ${YEAR} -c semiboosted -r SR_pass_toy_multiSignal --condor
+python -u runFit.py -y ${YEAR} -c semiboosted -r SR_pass_toy --multi --condor
 ```
-Note that some samples might require special processing with a modified `rMax` value for the limit calculation to converge. To calculate expected limits for multiple signal samples for the combination of boosted and semiboosted channels, run
+Note that some mass points might require special processing with a modified `rMax` value for the limit calculation to converge. These can be defined in `configs/fit_configs.py`. To calculate expected limits for multiple signal mass points for the combination of boosted and semiboosted channels, run
 ```
-python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy_multiSignal --condor
+python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy --multi --condor
 ```
 Finally, to produce the expected limit plots, run
 ```
-python -u tools/plotLimits.py -y ${YEAR} --minZ 0.1 --maxZ 1000 -i ./${YEAR}_combined_SR_pass_toy_multiSignal/ -f 1-b_1-sb_area -o ${YEAR}_combined_expected_limits_2D.png |& tee logs/plotLimits_${YEAR}_`date "+%Y%m%d_%H%M%S"`.log
+python -u tools/plotLimits.py -y ${YEAR} --minZ 0.1 --maxZ 1000 -i ./${YEAR}_combined_SR_pass_toy_multiSignal/ -f 1-b_1-sb_area -o ${YEAR}_combined_expected_limits_2D.png |& tee logs/plotLimits_${YEAR}_combined_expected_limits_2D_`date "+%Y%m%d_%H%M%S"`.log
 ```
