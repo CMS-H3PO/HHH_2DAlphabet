@@ -81,8 +81,8 @@ if __name__ == '__main__':
     parser.add_argument("--multi", dest="multi", action="store_true",
                         help="Run in multi-signal mode (default: %(default)s)",
                         default=False)
-    parser.add_argument("--syst", dest="syst", action="store_true",
-                        help="Enable systematics i.e. float nuisance parameters in limit computation (default: %(default)s)",
+    parser.add_argument("--no-syst", dest="no_syst", action="store_true",
+                        help="Disable systematics by freezing nuisance parameters (default: %(default)s)",
                         default=False)
     parser.add_argument("--condor", dest="condor", action="store_true",
                         help="Submit Condor jobs (default: %(default)s)",
@@ -134,7 +134,7 @@ if __name__ == '__main__':
         "YEAR":      yearDict[year]
     }
 
-    suffix = ("_multiSignal" if multi else "") + ("_Asimov" if options.asimov else "") + ("_syst" if options.syst else "")
+    suffix = ("_multiSignal" if multi else "") + ("_Asimov" if options.asimov else "") + ("_noSyst" if options.no_syst else "")
     working_area = f"{year}_{channel}_{region}{suffix}"
     bestOrder = {working_area:BESTORDER_DEFAULT}
     if working_area in BESTORDER_OVERRIDES:
@@ -170,6 +170,9 @@ if __name__ == '__main__':
         if options.asimov:
             fit_config["extra"] = (fit_config["extra"] + " -t -1 --toysFile higgsCombine_Asimov_from_frozen_fit.GenerateOnly.mH120.123456.root")
 
+        if options.no_syst:
+            fit_config["extra"] = (fit_config["extra"] + " --freezeParameters allConstrainedNuisances")
+
         if multi:
             for sig in options.signals:
                 sig_working_area = os.path.join(working_area,sig)
@@ -200,9 +203,6 @@ if __name__ == '__main__':
                         fit_config.update(SIGNAL_OVERRIDES[sig])
 
                     extra = fit_config["extra"] + " --rMin=-1 --rMax={0}".format(fit_config["rMax"])
-                    if options.syst and "--freezeParameters allConstrainedNuisances" in extra:
-                        extra = extra.replace("--freezeParameters allConstrainedNuisances", "")
-
                     test_limit(sig_working_area,*_polyOrder,f'{sig_working_area}/runConfig.json',blind=True,defMinStrat=fit_config["defMinStrat"],extra=extra)
 
                     print(f"\nDone processing {sig}\n")
@@ -227,8 +227,6 @@ if __name__ == '__main__':
                     test_GoF_plot(working_area,*_polyOrder)
                 if options.runLimits:
                     extra = fit_config["extra"] + " --rMin=-1 --rMax={0}".format(fit_config["rMax"])
-                    if options.syst and "--freezeParameters allConstrainedNuisances" in extra:
-                        extra = extra.replace("--freezeParameters allConstrainedNuisances", "")
                     test_limit(working_area,*_polyOrder,f'{working_area}/runConfig.json',blind=True,defMinStrat=fit_config["defMinStrat"],extra=extra)
                 if options.runImpacts:
                     test_Impacts(working_area,*_polyOrder,rMin=fit_config["rMin"],rMax=fit_config["rMax"],defMinStrat=fit_config["defMinStrat"],extra=fit_config["extra"])
