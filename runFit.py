@@ -5,6 +5,7 @@ from configs.config import SIGNAL_NAMES
 from configs.fit_configs import *
 from pathlib import Path
 import os
+import sys
 
 
 if __name__ == '__main__':
@@ -179,8 +180,13 @@ if __name__ == '__main__':
                 os.makedirs(sig_working_area,exist_ok=True)
 
                 if options.condor:
-                    args = f'-y={year} -c {channel} -r {region} -s={sig}'
-                    submit_condor_job(sig,working_area,Path(__file__).name,options.memory,args,options.dry_run)
+                    input_args = sys.argv[1:]
+                    condor_arg = "--condor"
+                    if condor_arg in input_args:
+                        input_args.remove(condor_arg)
+                    input_args.append(f'-s={sig}')
+                    args_string = " ".join(input_args)
+                    submit_condor_job(sig,working_area,Path(__file__).name,options.memory,args_string,options.dry_run)
                 else:
                     print(f"\nProcessing {sig}...\n")
 
