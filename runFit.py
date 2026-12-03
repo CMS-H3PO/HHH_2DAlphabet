@@ -94,14 +94,14 @@ if __name__ == '__main__':
     multi   = (options.multi or len(options.signals)>1)
 
     if channel == "combined":
-        from base.HHH_base_combination import *
+        from base.combined import *
         FIT_DEFAULTS       = FIT_DEFAULTS_COMBINED
         BESTORDER_DEFAULT  = BESTORDER_DEFAULT_COMBINED
         options.polyOrders = [BESTORDER_DEFAULT_COMBINED]
         options.skipFTest  = True
         jsonConfig = 'configs/combined.json'
     else:
-        from base.HHH_base_singleChannel import *
+        from base.single import *
         FIT_DEFAULTS          = FIT_DEFAULTS_SINGLE
         if channel == "boosted":
             BESTORDER_DEFAULT = BESTORDER_DEFAULT_BOOSTED
