@@ -62,6 +62,12 @@ if __name__ == '__main__':
                         nargs="*",
                         choices=SIGNAL_NAMES,
                         default=SIGNAL_NAMES)
+    parser.add_argument("--Asimov", dest="asimov", action="store_true",
+                        help="Generate and use Asimov dataset (default: %(default)s)",
+                        default=False)
+    parser.add_argument("--skipMakeAsimov", dest="skipMakeAsimov", action="store_true",
+                        help="Skip generating Asimov dataset and use existing one (default: %(default)s)",
+                        default=False)
     parser.add_argument("--multi", dest="multi", action="store_true",
                         help="Run in multi-signal mode (default: %(default)s)",
                         default=False)
@@ -118,7 +124,7 @@ if __name__ == '__main__':
         "YEAR":      yearDict[year]
     }
 
-    suffix = ("_multiSignal" if multi else "") + ("_syst" if options.syst else "")
+    suffix = ("_multiSignal" if multi else "") + ("_Asimov" if options.asimov else "") + ("_syst" if options.syst else "")
     working_area = f"{year}_{channel}_{region}{suffix}"
     bestOrder = {working_area:BESTORDER_DEFAULT}
     if working_area in BESTORDER_OVERRIDES:
@@ -151,6 +157,9 @@ if __name__ == '__main__':
         if extra:
             fit_config["extra"] = (fit_config["extra"] + extra)
 
+        if options.asimov:
+            fit_config["extra"] = (fit_config["extra"] + " -t -1 --toysFile higgsCombine_Asimov_from_frozen_fit.GenerateOnly.mH120.123456.root")
+
         if multi:
             for sig in options.signals:
                 sig_working_area = os.path.join(working_area,sig)
@@ -170,7 +179,8 @@ if __name__ == '__main__':
                         *_polyOrder,
                         sigName=sig,
                         **fit_config,
-                        add_tt_mistag_sf=(not options.dropInSituTTBarSFs)
+                        add_tt_mistag_sf=(not options.dropInSituTTBarSFs),
+                        makeAsimov=(options.asimov and not options.skipMakeAsimov)
                     )
 
                     if sig in SIGNAL_OVERRIDES:
@@ -188,7 +198,8 @@ if __name__ == '__main__':
                 working_area,
                 *_polyOrder,
                 **fit_config,
-                add_tt_mistag_sf=(not options.dropInSituTTBarSFs)
+                add_tt_mistag_sf=(not options.dropInSituTTBarSFs),
+                makeAsimov=(options.asimov and not options.skipMakeAsimov)
             )
 
             if not options.skipFitPlots:

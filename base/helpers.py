@@ -1,4 +1,5 @@
 from TwoDAlphabet.config import Config
+from TwoDAlphabet.helpers import cd, execute_cmd
 import ROOT
 import os
 
@@ -68,6 +69,26 @@ def add_tt_pnet_sf_to_card(working_area,subtag):
 
             datacard.write(pass_line)
             datacard.write(fail_line)
+
+
+def make_Asimov(working_area,subtag,setParams):
+    print ('Generating Asimov dataset')
+    with cd(os.path.join(working_area,subtag)):
+        params_to_set = ','.join(['%s=%s'%(p,v) for p,v in setParams.items()]+['r=0'])
+
+        cmd = f'combine -M MultiDimFit card.txt --text2workspace "--channel-masks" --setParameters {params_to_set} --cminDefaultMinimizerStrategy 0 --freezeParameters allConstrainedNuisances,r --saveWorkspace --saveFitResult -v 0 -n _bonly_frozenNuis'
+
+        with open('Asimov_MultiDimFit_command.txt','w') as out:
+            out.write(cmd)
+
+        execute_cmd(cmd, out='Asimov_MultiDimFit.log')
+
+        cmd = 'combine -M GenerateOnly higgsCombine_bonly_frozenNuis.MultiDimFit.mH120.root --snapshotName MultiDimFit -t -1 --toysNoSystematics --setParameters r=0 --freezeParameters allConstrainedNuisances,r --saveToys -v 0 -n _Asimov_from_frozen_fit'
+
+        with open('Asimov_GenerateOnly_command.txt','w') as out:
+            out.write(cmd)
+
+        execute_cmd(cmd, out='Asimov_GenerateOnly.log')
 
 
 def get_fit_config(year, channel, region, polyOrder, defaults, overrides):
