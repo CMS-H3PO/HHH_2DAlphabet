@@ -84,7 +84,7 @@ def make_Asimov(working_area,subtag,setParams):
     with cd(os.path.join(working_area,subtag)):
         params_to_set = ','.join(['%s=%s'%(p,v) for p,v in setParams.items()]+['r=0'])
 
-        cmd = f'combine -M MultiDimFit card.txt --text2workspace "--channel-masks" --setParameters {params_to_set} --cminDefaultMinimizerStrategy 0 --freezeParameters allConstrainedNuisances,r --saveWorkspace --saveFitResult -v 0 -n _bonly_frozenNuis'
+        cmd = f'combine -M MultiDimFit card.txt --text2workspace "--channel-masks" --setParameters {params_to_set} --cminDefaultMinimizerStrategy 0 --freezeParameters allConstrainedNuisances,r --saveWorkspace --saveFitResult -v 0 -n _bOnly_frozenNuis'
 
         with open('Asimov_MultiDimFit_command.txt','w') as out:
             out.write(cmd)
