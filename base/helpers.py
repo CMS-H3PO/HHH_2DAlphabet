@@ -53,7 +53,7 @@ def add_tt_pnet_sf_to_card(working_area,subtag):
         
         eff.append(_pass/(_pass + _fail))
 
-    datacard_path = f"{working_area}/{subtag}/card.txt"
+    datacard_path = os.path.join(working_area,subtag,"card.txt")
     with open(datacard_path, 'a+') as datacard:
         datacard.seek(0)
     
