@@ -225,11 +225,11 @@ if __name__ == '__main__':
                 if not options.skipGoFTest:
                     test_GoF(working_area,*_polyOrder) # this waits for toy fits on Condor to finish
                     test_GoF_plot(working_area,*_polyOrder)
+                if options.runImpacts:
+                    test_Impacts(working_area,*_polyOrder,rMin=fit_config["rMin"],rMax=fit_config["rMax"],defMinStrat=fit_config["defMinStrat"],extra=fit_config["extra"])
                 if options.runLimits:
                     extra = fit_config["extra"] + " --rMin=-1 --rMax={0}".format(fit_config["rMax"])
                     test_limit(working_area,*_polyOrder,f'{working_area}/runConfig.json',blind=True,defMinStrat=fit_config["defMinStrat"],extra=extra)
-                if options.runImpacts:
-                    test_Impacts(working_area,*_polyOrder,rMin=fit_config["rMin"],rMax=fit_config["rMax"],defMinStrat=fit_config["defMinStrat"],extra=fit_config["extra"])
 
     if channel == "combined":
         if not options.skipFTest and not multi:
