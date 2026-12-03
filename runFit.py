@@ -35,6 +35,12 @@ if __name__ == '__main__':
     parser.add_argument("--skipCreation", dest="skipCreation", action='store_true',
                         help="Skip workspace creation (default: %(default)s)",
                         default=False)
+    parser.add_argument("--skipMakeCard", dest="skipMakeCard", action='store_true',
+                        help="Skip making datacard (default: %(default)s)",
+                        default=False)
+    parser.add_argument("--skipFit", dest="skipFit", action='store_true',
+                        help="Skip running the fit (default: %(default)s)",
+                        default=False)
     parser.add_argument("--skipFitPlots", dest="skipFitPlots", action='store_true',
                         help="Skip creating fit plots (default: %(default)s)",
                         default=False)
@@ -180,7 +186,9 @@ if __name__ == '__main__':
                         sigName=sig,
                         **fit_config,
                         add_tt_mistag_sf=(not options.dropInSituTTBarSFs),
-                        makeAsimov=(options.asimov and not options.skipMakeAsimov)
+                        makeAsimov=(options.asimov and not options.skipMakeAsimov),
+                        skipMakeCard=options.skipMakeCard,
+                        skipFit=options.skipFit
                     )
 
                     if sig in SIGNAL_OVERRIDES:
@@ -199,7 +207,9 @@ if __name__ == '__main__':
                 *_polyOrder,
                 **fit_config,
                 add_tt_mistag_sf=(not options.dropInSituTTBarSFs),
-                makeAsimov=(options.asimov and not options.skipMakeAsimov)
+                makeAsimov=(options.asimov and not options.skipMakeAsimov),
+                skipMakeCard=options.skipMakeCard,
+                skipFit=options.skipFit
             )
 
             if not options.skipFitPlots:

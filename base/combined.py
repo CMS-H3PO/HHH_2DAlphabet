@@ -288,19 +288,21 @@ def test_make(working_area,jsonConfig,findreplace={}):
     twoD.Save()
     
 
-def test_fit(working_area,polyOrderB,polyOrderSB,sigName=None,defMinStrat=0,rInit=0,rMin=-1,rMax=10,setParams={},extra='',add_tt_mistag_sf=True,makeAsimov=False):
+def test_fit(working_area,polyOrderB,polyOrderSB,sigName=None,defMinStrat=0,rInit=0,rMin=-1,rMax=10,setParams={},extra='',add_tt_mistag_sf=True,makeAsimov=False,skipMakeCard=False,skipFit=False):
     twoD = TwoDAlphabet(working_area, '%s/runConfig.json'%working_area, loadPrevious=True)
     if sigName is not None:
         subset = twoD.ledger.select(_select_bkg, polyOrderB, polyOrderSB, sigName)
     else:
         subset = twoD.ledger.select(_select_bkg, polyOrderB, polyOrderSB)
     subtag = f'{polyOrderB}-b_{polyOrderSB}-sb_area'
-    twoD.MakeCard(subset, subtag)
-    if add_tt_mistag_sf:
-        add_tt_pnet_sf_to_card(working_area,subtag)
+    if not skipMakeCard:
+        twoD.MakeCard(subset, subtag)
+        if add_tt_mistag_sf:
+            add_tt_pnet_sf_to_card(working_area,subtag)
     if makeAsimov:
         make_Asimov(working_area,subtag,setParams=setParams)
-    twoD.MLfit(subtag,defMinStrat=defMinStrat,rInit=rInit,rMin=rMin,rMax=rMax,setParams=setParams,extra=extra,verbosity=0)
+    if not skipFit:
+        twoD.MLfit(subtag,defMinStrat=defMinStrat,rInit=rInit,rMin=rMin,rMax=rMax,setParams=setParams,extra=extra,verbosity=0)
 
 def test_limit(working_area,polyOrderB,polyOrderSB,json_file,blind=True,defMinStrat=0,extra=''):
     '''Perform a blinded limit. To be blinded, the Combine algorithm (via option `--run blind`)
