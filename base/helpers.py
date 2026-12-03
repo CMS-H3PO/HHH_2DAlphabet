@@ -91,7 +91,7 @@ def make_Asimov(working_area,subtag,setParams):
 
         execute_cmd(cmd, out='Asimov_MultiDimFit.log')
 
-        cmd = 'combine -M GenerateOnly higgsCombine_bonly_frozenNuis.MultiDimFit.mH120.root --snapshotName MultiDimFit -t -1 --toysNoSystematics --setParameters r=0 --freezeParameters allConstrainedNuisances,r --saveToys -v 0 -n _Asimov_from_frozen_fit'
+        cmd = 'combine -M GenerateOnly higgsCombine_bOnly_frozenNuis.MultiDimFit.mH120.root --snapshotName MultiDimFit -t -1 --toysNoSystematics --setParameters r=0 --freezeParameters allConstrainedNuisances,r --saveToys -v 0 -n _Asimov_from_frozen_fit'
 
         with open('Asimov_GenerateOnly_command.txt','w') as out:
             out.write(cmd)
