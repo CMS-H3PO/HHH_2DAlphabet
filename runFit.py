@@ -63,6 +63,10 @@ if __name__ == '__main__':
                         help="Extra fit options (default: %(default)s)",
                         default="",
                         metavar="EXTRA")
+    parser.add_argument("--datacard_extra", dest="datacard_extra",
+                        help="Extra lines to be appended to the datacard (default: %(default)s)",
+                        default="lnNGroup group = lumi topxsec",
+                        metavar="DATACARD_EXTRA")
     parser.add_argument("-s", "--signals", dest="signals",
                         help="Space-separated list of signal processes (default: %(default)s)",
                         nargs="*",
@@ -188,7 +192,8 @@ if __name__ == '__main__':
                         add_tt_mistag_sf=(not options.dropInSituTTBarSFs),
                         makeAsimov=(options.asimov and not options.skipMakeAsimov),
                         skipMakeCard=options.skipMakeCard,
-                        skipFit=options.skipFit
+                        skipFit=options.skipFit,
+                        datacardExtra=options.datacard_extra
                     )
 
                     if sig in SIGNAL_OVERRIDES:
@@ -209,7 +214,8 @@ if __name__ == '__main__':
                 add_tt_mistag_sf=(not options.dropInSituTTBarSFs),
                 makeAsimov=(options.asimov and not options.skipMakeAsimov),
                 skipMakeCard=options.skipMakeCard,
-                skipFit=options.skipFit
+                skipFit=options.skipFit,
+                datacardExtra=options.datacard_extra
             )
 
             if not options.skipFitPlots:

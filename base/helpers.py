@@ -71,6 +71,14 @@ def add_tt_pnet_sf_to_card(working_area,subtag):
             datacard.write(fail_line)
 
 
+def write_datacard_extra(working_area,subtag,datacard_extra):
+    datacard_path = os.path.join(working_area,subtag,"card.txt")
+    with open(datacard_path, 'a+') as datacard:
+        datacard.seek(0)
+
+        datacard.write(datacard_extra)
+
+
 def make_Asimov(working_area,subtag,setParams):
     print ('Generating Asimov dataset')
     with cd(os.path.join(working_area,subtag)):

@@ -3,7 +3,7 @@ from TwoDAlphabet.twoDalphabet import MakeCard, TwoDAlphabet
 from TwoDAlphabet.alphawrap import BinnedDistribution, ParametricFunction
 from TwoDAlphabet.helpers import make_env_tarball, cd, execute_cmd
 from TwoDAlphabet.ftest import FstatCalc
-from base.helpers import add_tt_pnet_sf_to_card, make_Asimov
+from base.helpers import add_tt_pnet_sf_to_card, write_datacard_extra, make_Asimov
 
 '''--------------------------Helper functions---------------------------'''
 def _gof_for_FTest(twoD, subtag, card_or_w='card.txt'):
@@ -214,7 +214,7 @@ def test_make(working_area,jsonConfig,findreplace={}):
     twoD.Save()
     
 
-def test_fit(working_area,polyOrder,sigName=None,defMinStrat=0,rInit=0,rMin=-1,rMax=10,setParams={},extra='',add_tt_mistag_sf=True,makeAsimov=False,skipMakeCard=False,skipFit=False):
+def test_fit(working_area,polyOrder,sigName=None,defMinStrat=0,rInit=0,rMin=-1,rMax=10,setParams={},extra='',add_tt_mistag_sf=True,makeAsimov=False,skipMakeCard=False,skipFit=False,datacardExtra=""):
     twoD = TwoDAlphabet(working_area, '%s/runConfig.json'%working_area, loadPrevious=True)
     if sigName is not None:
         subset = twoD.ledger.select(_select_bkg, polyOrder, sigName)
@@ -225,6 +225,8 @@ def test_fit(working_area,polyOrder,sigName=None,defMinStrat=0,rInit=0,rMin=-1,r
         twoD.MakeCard(subset, subtag)
         if add_tt_mistag_sf:
             add_tt_pnet_sf_to_card(working_area,subtag)
+        if datacardExtra != "":
+            write_datacard_extra(working_area,subtag,datacardExtra)
     if makeAsimov:
         make_Asimov(working_area,subtag,setParams=setParams)
     if not skipFit:
