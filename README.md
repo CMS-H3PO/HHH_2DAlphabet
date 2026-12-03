@@ -9,7 +9,7 @@ cd CMSSW_14_1_0/src
 cmsenv
 git clone -b v10.0.1-jhu-2d.1 --depth 1 https://gitlab.cern.ch/jhu-tools/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 git clone -b v4.0.0-jhu-2d.1 --depth 1 https://gitlab.cern.ch/jhu-tools/combineharvester.git CombineHarvester
-sed -i 's/T minimum=1e-9/T minimum=0./g' HiggsAnalysis/CombinedLimit/interface/FastTemplate_Old.h
+sed -i 's/T minimum=1e-9/T minimum=1e-18/g' HiggsAnalysis/CombinedLimit/interface/FastTemplate_Old.h
 scram b -j 8
 cd -
 git clone -b v2.1  --depth 1 https://gitlab.cern.ch/jhu-tools/2DAlphabet.git
@@ -72,8 +72,9 @@ Now set the best polynomial orders for `Run2`
 ```
 export BEST_B=1
 export BEST_SB=1
+export BEST_CMB=1:1
 ```
-To calculate expected limits, we first need to generate toy data in the pass category of the signal regions. For this we use the pass-to-fail transfer functions (Rpf) obtained from the validation region fits. First, we need to extract the fit parameter values, which can be done using the following commands
+To compute expected limits, we first need to generate toy data in the pass category of the signal regions. For this we use the pass-to-fail transfer functions (Rpf) obtained from the validation region fits. First, we need to extract the fit parameter values, which can be done using the following commands
 ```
 echo -e "Boosted VR:\nOrder ${BEST_B} (best)" |& tee logs/printFitParameters_${YEAR}_VR_`date "+%Y%m%d"`.log
 python -u tools/printFitParameters.py -i ${YEAR}_boosted_VR/${BEST_B}_area/fitDiagnosticsTest.root |& tee -a logs/printFitParameters_${YEAR}_VR_`date "+%Y%m%d"`.log
@@ -140,17 +141,31 @@ To perform the same calculations for the combination of boosted and semiboosted 
 ```
 python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy -s XToYHTo6B_MX-2500_MY-800 |& tee logs/${YEAR}_combined_SR_pass_toy_`date "+%Y%m%d_%H%M%S"`.log
 ```
-To calculate expected limits for multiple signal mass points for the boosted channel, run
+
+## Impacts and expected limits using Asimov dataset
+To compute impacts and expected limits using an Asimov dataset for the benchmark signal mass point for the boosted channel, run
 ```
-python -u runFit.py -y ${YEAR} -c boosted -r SR_pass_toy --multi --condor
+python -u runFit.py -y ${YEAR} -c boosted -r SR_pass_toy -s XToYHTo6B_MX-2500_MY-800 -p ${BEST_B} --skipGoFTest --skipFTest --runImpacts --runLimits --Asimov |& tee logs/${YEAR}_boosted_SR_pass_toy_Asimov_impacts_limits_`date "+%Y%m%d_%H%M%S"`.log
 ```
 To do the same for the semiboosted channel, run
 ```
-python -u runFit.py -y ${YEAR} -c semiboosted -r SR_pass_toy --multi --condor
+python -u runFit.py -y ${YEAR} -c semiboosted -r SR_pass_toy -s XToYHTo6B_MX-2500_MY-800 -p ${BEST_SB} --skipGoFTest --skipFTest --runImpacts --runLimits --Asimov |& tee logs/${YEAR}_semiboosted_SR_pass_toy_Asimov_impacts_limits_`date "+%Y%m%d_%H%M%S"`.log
 ```
-Note that some mass points might require special processing with a modified `rMax` value for the limit calculation to converge. These can be defined in `configs/fit_configs.py`. To calculate expected limits for multiple signal mass points for the combination of boosted and semiboosted channels, run
+To do the same for the combination of boosted and semiboosted channels, run
 ```
-python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy --multi --condor
+python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy -s XToYHTo6B_MX-2500_MY-800 -p ${BEST_CMB} --skipGoFTest --runImpacts --runLimits --Asimov |& tee logs/${YEAR}_combined_SR_pass_toy_Asimov_impacts_limits_`date "+%Y%m%d_%H%M%S"`.log
+```
+To compute expected limits using an Asimov dataset for multiple signal mass points for the boosted channel, run
+```
+python -u runFit.py -y ${YEAR} -c boosted -r SR_pass_toy --Asimov --multi --condor
+```
+To do the same for the semiboosted channel, run
+```
+python -u runFit.py -y ${YEAR} -c semiboosted -r SR_pass_toy --Asimov --multi --condor
+```
+Note that some mass points might require special processing with a modified `rMax` value for the limit computation to converge. These can be defined in `configs/fit_configs.py`. To compute expected limits for multiple signal mass points for the combination of boosted and semiboosted channels, run
+```
+python -u runFit.py -y ${YEAR} -c combined -r SR_pass_toy --Asimov --multi --condor
 ```
 Finally, to produce the expected limit plots, run
 ```
