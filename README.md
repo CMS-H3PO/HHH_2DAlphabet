@@ -9,7 +9,7 @@ cd CMSSW_14_1_0/src
 cmsenv
 git clone -b v10.0.1-jhu-2d.1 --depth 1 https://gitlab.cern.ch/jhu-tools/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
 git clone -b v4.0.0-jhu-2d.1 --depth 1 https://gitlab.cern.ch/jhu-tools/combineharvester.git CombineHarvester
-sed -i 's/T minimum=1e-9/T minimum=1e-18/g' HiggsAnalysis/CombinedLimit/interface/FastTemplate_Old.h
+sed -i 's/T minimum=1e-9/T minimum=0./g' HiggsAnalysis/CombinedLimit/interface/FastTemplate_Old.h
 scram b -j 8
 cd -
 git clone -b v2.1  --depth 1 https://gitlab.cern.ch/jhu-tools/2DAlphabet.git
