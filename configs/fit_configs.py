@@ -57,8 +57,8 @@ FIT_OVERRIDES = {
 
     ("Run2", "boosted", "VR", "1"): {
         "setParams": {
-            "qcd_rpfT_1_par0":  "6.70",
-            "qcd_rpfT_1_par1": "-2.00",
+            "qcd_rpfT_1_par0":  "6.50",
+            "qcd_rpfT_1_par1": "-1.60",
             "qcd_rpfT_1_par2": "-0.20",
         },
     },
@@ -77,8 +77,8 @@ FIT_OVERRIDES = {
 
     ("Run2", "combined", "VR", "1:1"): {
         "setParams": {
-            "qcd_b_rpfT_1_par0":   "6.70",
-            "qcd_b_rpfT_1_par1":  "-2.00",
+            "qcd_b_rpfT_1_par0":   "6.50",
+            "qcd_b_rpfT_1_par1":  "-1.60",
             "qcd_b_rpfT_1_par2":  "-0.20",
             "qcd_sb_rpfT_1_par0":  "3.80",
             "qcd_sb_rpfT_1_par1": "-2.20",
@@ -132,13 +132,14 @@ FIT_OVERRIDES = {
 
     ("Run2", "combined", "SR_pass_toy", "1:1"): {
         "setParams": {
-            "qcd_b_rpfT_1_par0":   "5.80",
-            "qcd_b_rpfT_1_par1":  "-1.20",
+            "qcd_b_rpfT_1_par0":   "5.50",
+            "qcd_b_rpfT_1_par1":  "-1.00",
             "qcd_b_rpfT_1_par2":   "0.40",
-            "qcd_sb_rpfT_1_par0":  "5.10",
+            "qcd_sb_rpfT_1_par0":  "4.90",
             "qcd_sb_rpfT_1_par1": "-2.80",
             "qcd_sb_rpfT_1_par2": "-0.60",
         },
+        "rInit": 0.01,
     },
 }
 
