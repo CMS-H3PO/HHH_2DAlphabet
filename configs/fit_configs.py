@@ -84,7 +84,7 @@ FIT_OVERRIDES = {
             "qcd_sb_rpfT_1_par1": "-2.20",
             "qcd_sb_rpfT_1_par2":  "0.20",
         },
-        "extra": "--cminDefaultMinimizerTolerance 0.01",
+        #"extra": "--cminDefaultMinimizerTolerance 0.01",
     },
 
     ("Run2", "boosted", "VR_pass_toy", "1"): {
